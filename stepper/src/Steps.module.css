@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Steps — Animaciones de transicion entre contenido de pasos
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.root {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Loading overlay ─────────────────────────────────────────────────────── */
+
+.loading {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.loaderImage {
+  max-height: 32px;
+}
+
+/* ─── Step item base ──────────────────────────────────────────────────────── */
+
+.stepItem {
+  width: 100%;
+  display: block;
+  opacity: 1;
+  transition: all 0.5s linear;
+}
+
+.stepItemActive {
+  position: relative;
+}
+
+/* ─── Initial state (sin animacion) ───────────────────────────────────────── */
+
+.stepItemHiddenInitial {
+  opacity: 0;
+  display: none;
+}
+
+/* ─── slideUp: next ───────────────────────────────────────────────────────── */
+
+.slideUpNextActive {
+  animation: slideOutSceneNextActive 0.5s ease-in-out both;
+}
+
+.slideUpNextInactive {
+  animation: slideToSceneNextInactive 0.5s ease-in-out both;
+}
+
+@keyframes slideOutSceneNextActive {
+  0% {
+    transform: translateY(100%);
+    z-index: 1;
+  }
+  95% {
+    transform: translateY(0%);
+    z-index: 5;
+    opacity: 1;
+  }
+  100% {
+    display: block;
+    position: relative;
+  }
+}
+
+@keyframes slideToSceneNextInactive {
+  0% {
+    transform: translateY(0%);
+    z-index: 5;
+    opacity: 1;
+  }
+  95% {
+    transform: translateY(-100%);
+    z-index: 1;
+    opacity: 0;
+  }
+  100% {
+    display: none;
+    height: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+}
+
+/* ─── slideUp: back ───────────────────────────────────────────────────────── */
+
+.slideUpBackActive {
+  animation: slideOutSceneBackActive 0.5s ease-in-out both;
+}
+
+.slideUpBackInactive {
+  animation: slideToSceneBackInactive 0.5s ease-in-out both;
+}
+
+@keyframes slideOutSceneBackActive {
+  0% {
+    transform: translateY(-100%);
+    z-index: 1;
+    opacity: 0;
+  }
+  95% {
+    transform: translateY(0%);
+    z-index: 5;
+    opacity: 1;
+  }
+  100% {
+    display: block;
+    position: relative;
+  }
+}
+
+@keyframes slideToSceneBackInactive {
+  0% {
+    transform: translateY(0%);
+    z-index: 5;
+    opacity: 1;
+  }
+  95% {
+    transform: translateY(100%);
+    z-index: 1;
+    opacity: 0;
+  }
+  100% {
+    display: none;
+    position: absolute;
+  }
+}
+
+/* ─── fade ────────────────────────────────────────────────────────────────── */
+
+.fadeNextActive {
+  animation: fadeIn 0.4s ease-in-out both;
+}
+
+.fadeNextInactive {
+  animation: fadeOut 0.4s ease-in-out both;
+}
+
+.fadeBackActive {
+  animation: fadeIn 0.4s ease-in-out both;
+}
+
+.fadeBackInactive {
+  animation: fadeOut 0.4s ease-in-out both;
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  0%   { opacity: 1; }
+  100% { opacity: 0; display: none; }
+}

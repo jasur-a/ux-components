@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "paths": {
+      "componentes/stepper": ["../stepper/src"],
+      "componentes/modal": ["../modal/src"],
+      "componentes/upload-file": ["../upload-file/src"]
+    }
+  },
+  "include": ["src", "../stepper/src", "../modal/src", "../upload-file/src"]
+}

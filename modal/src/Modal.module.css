@@ -1,0 +1,285 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Modal — CSS Module
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Overlay ─────────────────────────────────────────────────────────────── */
+
+.overlay {
+  width: 100%;
+  display: flex;
+  position: fixed;
+  z-index: 1000;
+  height: 100%;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: 0 20px;
+}
+
+.overlayTop {
+  align-items: flex-start;
+}
+
+.overlayCenter {
+  align-items: center;
+}
+
+.overlayBottom {
+  align-items: flex-end;
+}
+
+.overlayClickable {
+  width: 100%;
+  position: absolute;
+  height: 100vh;
+  z-index: 0;
+}
+
+/* ─── Dialog ──────────────────────────────────────────────────────────────── */
+
+.dialog {
+  width: 100%;
+  display: flex;
+  height: auto;
+  margin: 0;
+  max-width: 619px;
+  border-radius: 24px;
+  background: #ffffff;
+  position: relative;
+  min-height: 72px;
+  flex-direction: column;
+  max-height: 90%;
+  z-index: 1;
+  overflow-y: auto;
+  animation: modalSlideIn 0.25s ease-out;
+}
+
+@keyframes modalSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Close ───────────────────────────────────────────────────────────────── */
+
+.close {
+  padding: 11.5px 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  line-height: 0;
+  position: absolute;
+  margin-right: 4px;
+  text-align: right;
+  right: 0;
+  top: 4px;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  fill: currentColor;
+}
+
+.close:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Image ───────────────────────────────────────────────────────────────── */
+
+.image {
+  min-height: 70px;
+  display: flex;
+  position: relative;
+  margin: 0 30px 16px;
+  padding-top: 42px;
+}
+
+.imageLeft {
+  justify-content: flex-start;
+}
+
+.imageCenter {
+  justify-content: center;
+}
+
+.imageRight {
+  justify-content: flex-end;
+}
+
+.image img {
+  max-width: 100%;
+}
+
+.imageOutside img {
+  position: absolute;
+  bottom: 0;
+}
+
+.imageOutsideLeft img {
+  left: 0;
+}
+
+.imageOutsideRight img {
+  right: 0;
+}
+
+@media (max-width: 450.99px) {
+  .image {
+    padding-top: 0;
+    min-height: 100px;
+  }
+  .image img {
+    max-height: 128px;
+  }
+}
+
+@media (max-height: 500.99px) {
+  .image {
+    min-height: 0;
+    padding-top: 24px;
+    margin: 0;
+  }
+  .image img {
+    display: none;
+  }
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: #554a48;
+  padding: 42px 30px 10px;
+}
+
+/* ─── Body ────────────────────────────────────────────────────────────────── */
+
+.body {
+  padding: 10px 30px 0;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #393130;
+}
+
+.body ul {
+  line-height: 1.5;
+  padding: 0;
+}
+
+.body li {
+  line-height: 1.5;
+  padding-left: 0;
+}
+
+.body li::before {
+  content: initial;
+}
+
+.body li:last-child {
+  margin-bottom: 0;
+}
+
+.body p {
+  line-height: 1.5;
+}
+
+.body strong {
+  font-weight: bold;
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+
+.footer {
+  padding: 10px 30px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #393130;
+}
+
+/* ─── Actions container ───────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  background: #ffffff;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 30px 34px;
+  gap: 10px;
+  border-radius: 0 0 24px 24px;
+}
+
+/* ─── Action Button ───────────────────────────────────────────────────────── */
+
+.button {
+  border-radius: 8px;
+  display: inline-block;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.145;
+  max-width: 250px;
+  width: calc(100% - 10px);
+  margin-top: 8px;
+}
+
+.button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 130, 255, 0.3);
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.buttonPrimary {
+  background-color: #0082ff;
+  color: #ffffff;
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background-color: #0069d1;
+}
+
+.buttonSecondary {
+  background-color: #ffffff;
+  color: #0082ff;
+  border: 1px solid #0082ff;
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background-color: #f0f7ff;
+}
+
+.buttonLink {
+  background-color: transparent;
+  color: #0082ff;
+  border: none;
+  text-decoration: underline;
+  padding: 0.5rem 1rem;
+}
+
+.buttonLink:hover:not(:disabled) {
+  color: #0069d1;
+}

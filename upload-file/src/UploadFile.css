@@ -1,0 +1,152 @@
+/* ─── Contenedor raíz ─────────────────────────────────────────────────────── */
+
+.upload-file-root {
+  width: 100%;
+  font-family: inherit;
+}
+
+/* ─── Zona de carga ───────────────────────────────────────────────────────── */
+
+.upload-file-zone {
+  width: 100%;
+  height: 64px;
+  background-color: var(--upload-bg, #e8f0fe);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.2s ease, border 0.2s ease;
+}
+
+.upload-file-drag-active {
+  background-color: #ffffff;
+  border: 2px dashed var(--upload-accent, #0082ff);
+}
+
+.upload-file-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ─── Input oculto ────────────────────────────────────────────────────────── */
+
+.upload-file-hidden-input {
+  display: none;
+}
+
+/* ─── Label ──────────────────────────────────────────────────────────────── */
+
+.upload-file-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.upload-file-disabled .upload-file-label {
+  cursor: no-drop;
+}
+
+/* ─── Icono ──────────────────────────────────────────────────────────────── */
+
+.upload-file-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* ─── Textos ─────────────────────────────────────────────────────────────── */
+
+.upload-file-text-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.upload-file-main-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--upload-text, #333333);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-file-sub-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--upload-subtext, #666666);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Botón ──────────────────────────────────────────────────────────────── */
+
+.upload-file-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: var(--upload-accent, #0082ff);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: none;
+  pointer-events: none;
+  min-width: 72px;
+  height: 32px;
+  gap: 6px;
+}
+
+.upload-file-btn-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ─── Spinner ────────────────────────────────────────────────────────────── */
+
+.upload-file-spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: upload-file-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes upload-file-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Error ──────────────────────────────────────────────────────────────── */
+
+.upload-file-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--upload-error, #d32f2f);
+  line-height: 1.4;
+}
+
+.upload-file-error-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+}

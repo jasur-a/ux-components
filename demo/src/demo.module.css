@@ -1,0 +1,186 @@
+/* ─── Layout ──────────────────────────────────────────────────────────────── */
+
+.page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  color: #1a1a1a;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* ─── Sections ────────────────────────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.sectionSubtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  color: #444;
+}
+
+.description {
+  color: #555;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+/* ─── Cards ───────────────────────────────────────────────────────────────── */
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eee;
+}
+
+.cardDark {
+  background: #1a1a2e;
+  border-color: #2a2a4e;
+}
+
+.cardLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+  margin-bottom: 0.75rem;
+}
+
+/* ─── Controls ────────────────────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: #f0f0f0;
+}
+
+.btnPrimary {
+  background: #0082ff;
+  color: #fff;
+  border-color: #0082ff;
+}
+
+.btnPrimary:hover {
+  background: #0069d1;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnDanger {
+  background: #e94560;
+  color: #fff;
+  border-color: #e94560;
+}
+
+.btnDanger:hover {
+  background: #c73a52;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: #e8f4ff;
+  color: #0069d1;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.separator {
+  height: 1px;
+  background: #e8e8e8;
+  margin: 2.5rem 0;
+}
+
+/* ─── Steps content ───────────────────────────────────────────────────────── */
+
+.stepContent {
+  padding: 2rem;
+  text-align: center;
+  border: 2px dashed #e0e0e0;
+  border-radius: 12px;
+  margin-top: 1rem;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.stepContentIcon {
+  font-size: 2rem;
+}
+
+.stepContentTitle {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.stepContentText {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+/* ─── Log ─────────────────────────────────────────────────────────────────── */
+
+.log {
+  background: #1e1e2e;
+  color: #a6e3a1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+  max-height: 120px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
